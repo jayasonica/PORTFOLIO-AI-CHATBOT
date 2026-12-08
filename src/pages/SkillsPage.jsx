@@ -17,6 +17,7 @@ import { detailedSkillsData } from '../data/skillsData';
 import SplitText from '../components/motion/SplitText';
 import SpotlightCard from '../components/motion/SpotlightCard';
 import PageTransition from '../components/motion/PageTransition';
+import OrbitalTechSystem from '../components/OrbitalTechSystem';
 
 const categoryIcons = {
   languages: Code2,
@@ -121,6 +122,14 @@ export default function SkillsPage() {
               </div>
             </div>
           </div>
+
+          {/* 3D Orbital Technology Visualization */}
+          <OrbitalTechSystem
+            onSelectTech={(techName) => {
+              setActiveFilter('All');
+              setQuery(techName === 'Microsoft Power BI' ? 'Power BI' : techName);
+            }}
+          />
 
           {/* Interactive Filter & Search Controls */}
           <div className="skills-toolbar">

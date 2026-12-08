@@ -54,7 +54,7 @@ export default function App() {
           <Suspense fallback={null}>
             <AnimatePresence mode="wait">
               <Routes location={location} key={location.pathname}>
-                <Route path="/" element={<HomePage />} />
+                <Route path="/" element={<HomePage theme={theme} />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/skills" element={<SkillsPage />} />
                 <Route path="/projects" element={<ProjectsPage />} />

@@ -4139,3 +4139,427 @@ p {
   padding-top: 20px;
   border-top: 1px solid var(--border);
 }
+
+/* ==========================================
+   THREE.JS HOLOGRAPHIC HERO STAGE & FALLBACK
+   ========================================== */
+
+.holo-stage-wrap {
+  position: relative;
+  min-height: 310px;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.holo-ambient-aura {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 38% 35%, rgba(139, 92, 246, 0.34), transparent 62%),
+    radial-gradient(circle at 65% 65%, rgba(34, 211, 238, 0.25), transparent 65%);
+  filter: blur(42px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme='light'] .holo-ambient-aura {
+  opacity: 0.52;
+}
+
+.holo-scene-mount {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 310px;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+}
+
+.holo-webgl-canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.holo-core-overlay {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  z-index: 2;
+  padding: 5px 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-solid) 76%, transparent);
+  backdrop-filter: blur(10px);
+  color: var(--accent-cyan);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+}
+
+.holo-fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 310px;
+}
+
+.holo-fallback-orb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 30%,
+    rgba(248, 250, 252, 0.32),
+    rgba(139, 92, 246, 0.38) 38%,
+    rgba(34, 211, 238, 0.18) 70%,
+    transparent 76%
+  );
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    0 0 60px rgba(139, 92, 246, 0.3),
+    inset 0 0 36px rgba(34, 211, 238, 0.2);
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.holo-fallback-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed var(--border-strong);
+}
+
+.holo-fallback-ring.ring-1 {
+  inset: -14px;
+  border-color: rgba(34, 211, 238, 0.4);
+  animation: gyroSpin 28s linear infinite;
+}
+
+.holo-fallback-ring.ring-2 {
+  inset: 14px;
+  border-color: rgba(168, 85, 247, 0.42);
+  animation: gyroSpin 20s linear infinite reverse;
+}
+
+.holo-fallback-core {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+/* ==========================================
+   3D ORBITAL TECHNOLOGY SYSTEM (SKILLS PAGE)
+   ========================================== */
+
+.orbital-panel {
+  margin-bottom: 30px;
+  padding: 32px;
+  border: 1px solid var(--border-strong);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 26% 50%, rgba(139, 92, 246, 0.14), transparent 52%),
+    radial-gradient(circle at 75% 25%, rgba(34, 211, 238, 0.1), transparent 48%),
+    var(--surface);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+
+.orbital-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.orbital-stage {
+  --orbit-inner-r: 106px;
+  --orbit-outer-r: 172px;
+  position: relative;
+  width: min(400px, 100%);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+}
+
+.orbital-3d-tilt {
+  position: absolute;
+  inset: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  transform: rotateX(68deg) rotateZ(-14deg);
+  box-shadow: 0 0 36px rgba(139, 92, 246, 0.18);
+  pointer-events: none;
+}
+
+.orbital-lines-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.orbital-track-circle {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1;
+  stroke-dasharray: 4 6;
+}
+
+.orbital-track-circle.outer {
+  stroke: rgba(34, 211, 238, 0.28);
+}
+
+.orbital-spoke {
+  stroke: var(--border);
+  stroke-width: 0.75;
+  opacity: 0.55;
+}
+
+.orbital-center-sphere {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  padding: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(248, 250, 252, 0.25);
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(248, 250, 252, 0.35),
+    #8b5cf6 40%,
+    #3b0764 88%
+  );
+  color: #f8fafc;
+  text-align: center;
+  box-shadow:
+    0 0 48px rgba(139, 92, 246, 0.55),
+    0 0 28px rgba(34, 211, 238, 0.3),
+    inset -12px -14px 26px rgba(8, 8, 18, 0.55);
+}
+
+.orbital-sphere-gloss {
+  position: absolute;
+  top: 12px;
+  left: 20px;
+  width: 34px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  filter: blur(4px);
+  transform: rotate(-24deg);
+  pointer-events: none;
+}
+
+.orbital-sphere-code {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.orbital-center-sphere small {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  opacity: 0.92;
+  max-width: 90px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.orbital-ring {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.orbital-ring.ring-inner {
+  z-index: 5;
+  animation: orbitSpinCW 28s linear infinite;
+}
+
+.orbital-ring.ring-outer {
+  z-index: 6;
+  animation: orbitSpinCCW 42s linear infinite;
+}
+
+.orbital-stage.is-paused .orbital-ring,
+.orbital-stage.is-paused .orbital-node-btn {
+  animation-play-state: paused !important;
+}
+
+.orbital-node-anchor {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.orbital-node-anchor.inner {
+  transform: rotate(var(--angle)) translateX(var(--orbit-inner-r)) rotate(calc(-1 * var(--angle)));
+}
+
+.orbital-node-anchor.outer {
+  transform: rotate(var(--angle)) translateX(var(--orbit-outer-r)) rotate(calc(-1 * var(--angle)));
+}
+
+.orbital-node-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-left: -20px;
+  margin-top: -20px;
+  border: 1px solid var(--border-strong);
+  border-radius: 13px;
+  background: var(--surface-solid);
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+  pointer-events: auto;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.orbital-ring.ring-inner .orbital-node-btn {
+  animation: orbitSpinCCW 28s linear infinite;
+}
+
+.orbital-ring.ring-outer .orbital-node-btn {
+  animation: orbitSpinCW 42s linear infinite;
+}
+
+.orbital-node-btn.cyan {
+  color: var(--accent-cyan);
+  border-color: rgba(34, 211, 238, 0.35);
+}
+
+.orbital-node-btn:hover,
+.orbital-node-btn.is-active {
+  transform: scale(1.16);
+  border-color: var(--accent-cyan);
+  background: var(--primary-soft);
+  box-shadow: 0 0 22px rgba(34, 211, 238, 0.4);
+  z-index: 10;
+}
+
+.orbital-tooltip {
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface-solid);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: var(--shadow-sm);
+  transition: opacity 0.2s ease;
+}
+
+.orbital-node-btn:hover .orbital-tooltip,
+.orbital-node-btn:focus-visible .orbital-tooltip,
+.orbital-node-btn.is-active .orbital-tooltip {
+  opacity: 1;
+}
+
+.orbital-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.orbital-inspector-card {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg-elevated);
+}
+
+.orbital-inspector-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.orbital-inspector-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.orbital-inspector-card p {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.68;
+  margin: 0 0 18px;
+}
+
+.orbital-quick-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.orbital-chip {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  transition: border-color var(--transition), background var(--transition), color var(--transition);
+}
+
+.orbital-chip:hover,
+.orbital-chip.is-active {
+  border-color: var(--accent-cyan);
+  background: var(--accent-cyan-soft);
+  color: var(--text);
+}
+
+/* Holographic 3D Project Card Rim & Glowing Social Halos */
+.holo-project-card {
+  box-shadow:
+    var(--shadow),
+    0 0 0 1px var(--glass-highlight) inset;
+}
+
+.holo-project-card:hover {
+  box-shadow:
+    var(--shadow),
+    0 0 42px rgba(139, 92, 246, 0.16),
+    0 0 24px rgba(34, 211, 238, 0.12);
+}
+
+.social-links a:hover,
+.contact-link-card:hover .contact-link-icon {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.28), 0 0 12px rgba(34, 211, 238, 0.18);
+}

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import projectsData from '../data/projectsData';
 import ProjectVisual from '../components/ProjectVisual';
+import InteractiveStage from '../components/InteractiveStage';
 import SplitText from '../components/motion/SplitText';
 import PageTransition from '../components/motion/PageTransition';
 
@@ -80,14 +81,20 @@ export default function ProjectsPage() {
               const activeStep = activeWorkflowMap[project.id] ?? 0;
 
               return (
-                <motion.article
-                  className={`project-showcase project-showcase-${originalIndex + 1}`}
+                <motion.div
                   key={project.id}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.08 }}
                   transition={{ duration: 0.45 }}
                 >
+                  <InteractiveStage
+                    as="article"
+                    className={`project-showcase project-showcase-${originalIndex + 1} holo-project-card`}
+                    intensity={2}
+                  >
+                    <span className="hud-corner tl" aria-hidden="true" />
+                    <span className="hud-corner tr" aria-hidden="true" />
                   <div className="project-card-top">
                     <span className="project-number">
                       0{originalIndex + 1} — SELECTED PROJECT
@@ -193,7 +200,8 @@ export default function ProjectsPage() {
                     <span>ENGINEERING FOCUS</span>
                     <p>{project.focus}</p>
                   </div>
-                </motion.article>
+                  </InteractiveStage>
+                </motion.div>
               );
             })}
           </div>
