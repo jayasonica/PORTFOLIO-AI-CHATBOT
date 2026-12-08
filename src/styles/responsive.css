@@ -66,17 +66,70 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .skill-bento-card,
-  .skill-bento-card.is-featured,
-  .skill-bento-card.is-wide,
-  .skill-bento-card.is-compact {
+  .skill-bento-slot,
+  .skill-bento-slot.span-8,
+  .skill-bento-slot.span-6,
+  .skill-bento-slot.span-4,
+  .skill-bento-slot.span-3 {
     grid-column: span 1;
   }
 
-  .contact-banner {
+  .contact-banner,
+  .home-intro-grid,
+  .home-cta-banner,
+  .contact-page-grid {
     grid-template-columns: 1fr;
     gap: 28px;
-    padding: 32px;
+  }
+
+  .highlights-grid,
+  .journey-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skills-page-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skills-page-slot,
+  .skills-page-slot.is-wide {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 980px) {
+  .navbar {
+    flex-wrap: wrap;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    gap: 12px;
+  }
+
+  .tubelight-nav-wrap {
+    order: 3;
+    width: 100%;
+  }
+
+  .tubelight-label {
+    display: none;
+  }
+
+  .tubelight-icon {
+    display: inline-flex;
+  }
+
+  .tubelight-item {
+    padding: 9px 13px;
+  }
+}
+
+@media (max-width: 540px) {
+  .nav-contact {
+    display: none;
+  }
+
+  .tubelight-item {
+    padding: 8px 11px;
   }
 }
 
@@ -93,37 +146,16 @@
     min-height: 70px;
   }
 
-  .menu-toggle {
-    display: grid;
+  .featured-switcher,
+  .home-preview-dual,
+  .contact-form-row {
+    grid-template-columns: 1fr;
   }
 
-  .nav-contact {
-    display: none;
-  }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 76px;
-    left: 20px;
-    right: 20px;
-    padding: 16px;
-    border-radius: 18px;
-    background: var(--surface-solid);
-    border: 1px solid var(--border-strong);
-    box-shadow: var(--shadow);
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
-  }
-
-  .nav-links.is-open {
-    display: flex;
-  }
-
-  .nav-link {
-    padding: 11px 14px;
-    font-size: 0.94rem;
+  .highlights-grid,
+  .journey-grid,
+  .skills-page-grid {
+    grid-template-columns: 1fr;
   }
 
   .timeline-columns {
@@ -204,10 +236,32 @@
 
   .about-focus-panel,
   .education-dossier,
+  .timeline-panel,
   .project-showcase,
-  .contact-banner {
+  .contact-banner,
+  .contact-form-panel,
+  .contact-channels-panel,
+  .home-cta-banner {
     padding: 22px;
     border-radius: 20px;
+  }
+
+  .lifecycle-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .education-telemetry {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cgpa-gauge {
+    align-self: flex-start;
+  }
+
+  .sentiment-score {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .principles-strip {

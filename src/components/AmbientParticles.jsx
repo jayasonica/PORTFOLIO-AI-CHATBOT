@@ -1,11 +1,10 @@
-
-const particles = Array.from({ length: 28 }, (_, i) => ({
+const particles = Array.from({ length: 24 }, (_, i) => ({
   id: i,
-  x: `${(i * 37 + 11) % 100}%`,
-  y: `${(i * 53 + 7) % 100}%`,
+  x: `${(i * 37 + 7) % 96}%`,
+  y: `${(i * 53 + 11) % 94}%`,
   size: `${2 + (i % 3)}px`,
-  duration: `${12 + (i % 12)}s`,
-  delay: `${-(i % 15)}s`
+  duration: `${13 + (i % 11)}s`,
+  delay: `${-(i % 13)}s`
 }));
 
 export default function AmbientParticles() {
