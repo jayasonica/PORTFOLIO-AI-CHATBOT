@@ -323,7 +323,7 @@ export default function AboutPage() {
               >
                 <GlowCard
                   customSize
-                  glowColor={idx % 2 === 0 ? 'purple' : 'blue'}
+                  glowColor={idx % 2 === 0 ? 'emerald' : 'matrix'}
                   className="journey-card"
                 >
                   <span className="detail-index">{item.phase}</span>

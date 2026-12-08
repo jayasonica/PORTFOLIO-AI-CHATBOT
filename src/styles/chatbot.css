@@ -22,8 +22,8 @@
   background: var(--gradient-accent);
   color: #ffffff;
   box-shadow:
-    0 12px 32px rgba(124, 77, 255, 0.36),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    0 12px 32px rgba(0, 143, 104, 0.38),
+    inset 0 1px 0 rgba(163, 247, 209, 0.3);
   transition: transform var(--transition), box-shadow var(--transition), border-radius var(--transition);
 }
 
@@ -42,8 +42,8 @@
 .chatbot-toggle:hover {
   transform: translateY(-3px);
   box-shadow:
-    0 16px 38px rgba(124, 77, 255, 0.48),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    0 16px 38px rgba(57, 230, 165, 0.44),
+    inset 0 1px 0 rgba(163, 247, 209, 0.38);
 }
 
 .chatbot-toggle:hover::before {
@@ -87,9 +87,9 @@
   align-items: center;
   gap: 12px;
   padding: 16px 18px;
-  background: linear-gradient(125deg, #5825c7 0%, #7c4dff 55%, #0284c7 100%);
-  color: #ffffff;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(125deg, #005c43 0%, #008f68 55%, #087f5b 100%);
+  color: #f0fff7;
+  border-bottom: 1px solid rgba(163, 247, 209, 0.18);
 }
 
 .chatbot-avatar {

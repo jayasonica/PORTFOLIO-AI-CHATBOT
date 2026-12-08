@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react';
 
 const glowColorMap = {
-  blue: { base: 220, spread: 200 },
-  purple: { base: 280, spread: 300 },
-  green: { base: 120, spread: 200 },
+  emerald: { base: 152, spread: 24 },
+  matrix: { base: 144, spread: 30 },
+  green: { base: 140, spread: 36 },
+  blue: { base: 175, spread: 30 },
   red: { base: 0, spread: 200 },
   orange: { base: 30, spread: 200 }
 };
@@ -17,7 +18,7 @@ const sizeClassMap = {
 export function GlowCard({
   children,
   className = '',
-  glowColor = 'purple',
+  glowColor = 'emerald',
   size = 'md',
   width,
   height,
@@ -46,7 +47,7 @@ export function GlowCard({
     return () => document.removeEventListener('pointermove', syncPointer);
   }, []);
 
-  const { base, spread } = glowColorMap[glowColor] || glowColorMap.purple;
+  const { base, spread } = glowColorMap[glowColor] || glowColorMap.emerald;
 
   const inlineStyles = {
     '--base': base,

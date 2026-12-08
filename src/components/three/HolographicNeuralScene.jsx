@@ -76,7 +76,8 @@ export default function HolographicNeuralScene({
     }
 
     const isLight = theme === 'light';
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const isMobile = window.innerWidth < 640;
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
     renderer.setPixelRatio(dpr);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -96,15 +97,15 @@ export default function HolographicNeuralScene({
     const ambient = new THREE.AmbientLight(0xffffff, isLight ? 0.9 : 0.55);
     scene.add(ambient);
 
-    const purpleLight = new THREE.PointLight(0x8b5cf6, 18, 14);
-    purpleLight.position.set(-2.6, 2.2, 2.8);
-    scene.add(purpleLight);
+    const emeraldLight = new THREE.PointLight(0x39e6a5, 18, 14);
+    emeraldLight.position.set(-2.6, 2.2, 2.8);
+    scene.add(emeraldLight);
 
-    const cyanLight = new THREE.PointLight(0x22d3ee, 16, 14);
-    cyanLight.position.set(2.6, -1.8, 2.6);
-    scene.add(cyanLight);
+    const matrixLight = new THREE.PointLight(0x00ff9c, 16, 14);
+    matrixLight.position.set(2.6, -1.8, 2.6);
+    scene.add(matrixLight);
 
-    const rimLight = new THREE.DirectionalLight(0xf8fafc, isLight ? 1.4 : 1.1);
+    const rimLight = new THREE.DirectionalLight(0xf0fff7, isLight ? 1.4 : 1.1);
     rimLight.position.set(1.5, 3, 2);
     scene.add(rimLight);
 
@@ -117,14 +118,14 @@ export default function HolographicNeuralScene({
     if (glowTex) disposables.push(glowTex);
 
     // 1. 3D Holographic Neural Brain Nodes (dual-hemisphere ellipsoid)
-    const nodeCount = 72;
+    const nodeCount = isMobile ? 42 : 72;
     const nodePositions = new Float32Array(nodeCount * 3);
     const nodeColors = new Float32Array(nodeCount * 3);
     const nodesVec = [];
 
-    const cPurple = new THREE.Color(isLight ? '#7c3aed' : '#8b5cf6');
-    const cViolet = new THREE.Color(isLight ? '#9333ea' : '#a855f7');
-    const cCyan = new THREE.Color(isLight ? '#0891b2' : '#22d3ee');
+    const cEmerald = new THREE.Color(isLight ? '#087f5b' : '#39e6a5');
+    const cMatrix = new THREE.Color(isLight ? '#00a36c' : '#00ff9c');
+    const cMint = new THREE.Color(isLight ? '#12b886' : '#a3f7d1');
 
     for (let i = 0; i < nodeCount; i += 1) {
       const hemisphere = i % 2 === 0 ? 1 : -1;
@@ -144,7 +145,7 @@ export default function HolographicNeuralScene({
       nodePositions[i * 3 + 1] = y;
       nodePositions[i * 3 + 2] = z;
 
-      const col = i % 3 === 0 ? cCyan : i % 3 === 1 ? cViolet : cPurple;
+      const col = i % 3 === 0 ? cMatrix : i % 3 === 1 ? cMint : cEmerald;
       nodeColors[i * 3] = col.r;
       nodeColors[i * 3 + 1] = col.g;
       nodeColors[i * 3 + 2] = col.b;
@@ -183,8 +184,8 @@ export default function HolographicNeuralScene({
             nodesVec[j].y,
             nodesVec[j].z
           );
-          const colA = i % 3 === 0 ? cCyan : cPurple;
-          const colB = j % 3 === 0 ? cCyan : cViolet;
+          const colA = i % 3 === 0 ? cMatrix : cEmerald;
+          const colB = j % 3 === 0 ? cMatrix : cMint;
           lineCol.push(colA.r, colA.g, colA.b, colB.r, colB.g, colB.b);
         }
       }
@@ -210,9 +211,9 @@ export default function HolographicNeuralScene({
     // 3. Floating Transparent Glass Orb & Geodesic Hologram Cage
     const glassGeo = new THREE.SphereGeometry(1.44, 36, 36);
     const glassMat = new THREE.MeshPhysicalMaterial({
-      color: isLight ? 0xe0e7ff : 0x1e1b4b,
+      color: isLight ? 0xd1fae5 : 0x0c1715,
       transparent: true,
-      opacity: isLight ? 0.16 : 0.14,
+      opacity: isLight ? 0.16 : 0.15,
       roughness: 0.08,
       metalness: 0.06,
       clearcoat: 1.0,
@@ -226,7 +227,7 @@ export default function HolographicNeuralScene({
 
     const cageGeo = new THREE.IcosahedronGeometry(1.48, 2);
     const cageMat = new THREE.MeshBasicMaterial({
-      color: isLight ? 0x7c3aed : 0x8b5cf6,
+      color: isLight ? 0x087f5b : 0x39e6a5,
       wireframe: true,
       transparent: true,
       opacity: isLight ? 0.14 : 0.16
@@ -238,7 +239,7 @@ export default function HolographicNeuralScene({
     // 4. Orbital Neon Holographic Rings
     const ringGeoA = new THREE.TorusGeometry(1.78, 0.012, 12, 96);
     const ringMatA = new THREE.MeshBasicMaterial({
-      color: isLight ? 0x0891b2 : 0x22d3ee,
+      color: isLight ? 0x00a36c : 0x00ff9c,
       transparent: true,
       opacity: isLight ? 0.48 : 0.58
     });
@@ -250,7 +251,7 @@ export default function HolographicNeuralScene({
 
     const ringGeoB = new THREE.TorusGeometry(1.96, 0.01, 12, 96);
     const ringMatB = new THREE.MeshBasicMaterial({
-      color: isLight ? 0x7c3aed : 0xa855f7,
+      color: isLight ? 0x087f5b : 0x39e6a5,
       transparent: true,
       opacity: isLight ? 0.42 : 0.5
     });
@@ -261,7 +262,7 @@ export default function HolographicNeuralScene({
     disposables.push(ringGeoB, ringMatB);
 
     // 5. Floating Ambient Particles around the 3D AI Core
-    const dustCount = 96;
+    const dustCount = isMobile ? 44 : 96;
     const dustPos = new Float32Array(dustCount * 3);
     const dustCol = new Float32Array(dustCount * 3);
 
@@ -274,7 +275,7 @@ export default function HolographicNeuralScene({
       dustPos[i * 3 + 1] = r * Math.cos(phi);
       dustPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
 
-      const c = i % 2 === 0 ? cCyan : cViolet;
+      const c = i % 2 === 0 ? cMatrix : cMint;
       dustCol[i * 3] = c.r;
       dustCol[i * 3 + 1] = c.g;
       dustCol[i * 3 + 2] = c.b;
@@ -307,7 +308,7 @@ export default function HolographicNeuralScene({
     const pointer = { targetX: 0, targetY: 0, currentX: 0, currentY: 0 };
 
     const handlePointerMove = (event) => {
-      if (event.pointerType === 'touch') return;
+      if (isMobile || event.pointerType === 'touch') return;
       const rect = container.getBoundingClientRect();
       const nx = (event.clientX - rect.left) / Math.max(rect.width, 1) - 0.5;
       const ny = (event.clientY - rect.top) / Math.max(rect.height, 1) - 0.5;
