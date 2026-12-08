@@ -1,0 +1,4 @@
+import SectionTitle from '../components/SectionTitle';
+import CertificateCard from '../components/CertificateCard';
+import certificationsData from '../data/certificationsData';
+export default function Certifications(){return <section className="section section-alt" id="certifications"><div className="container"><SectionTitle eyebrow="CONTINUOUS LEARNING" title="Certifications & programmes" description="Learning experiences and programmes. Add certificate links when available."/><div className="certifications-grid">{certificationsData.map(x=><CertificateCard key={x.name} item={x}/>)}</div></div></section>}

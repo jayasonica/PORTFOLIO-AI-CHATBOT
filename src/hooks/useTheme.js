@@ -1,0 +1,2 @@
+import {useState} from 'react';
+export default function useTheme(){const [theme,setTheme]=useState(()=>localStorage.getItem('portfolio-theme')||'dark');const toggleTheme=()=>setTheme(t=>{const n=t==='dark'?'light':'dark';localStorage.setItem('portfolio-theme',n);return n;});return {theme,setTheme,toggleTheme};}

@@ -1,0 +1,1 @@
+export default function ExperienceCard({item}){return <article className="timeline-item"><span className="timeline-dot"/><div className="timeline-card glass-card"><div className="timeline-meta"><span>{item.organisation}</span><span>{item.period}</span></div><h3>{item.role}</h3><p>{item.description}</p></div></article>}

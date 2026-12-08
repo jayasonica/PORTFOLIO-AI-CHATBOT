@@ -1,0 +1,2 @@
+import {Award} from 'lucide-react';
+export default function CertificateCard({item}){return <article className="certificate-card glass-card"><div className="certificate-icon"><Award/></div><div><h3>{item.name}</h3><p>{item.issuer} · {item.year}</p>{item.note&&<small>{item.note}</small>}</div></article>}
