@@ -1,40 +1,61 @@
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
   }
-
   50% {
-    transform: translateY(-15px);
+    transform: translate3d(0, -10px, 0);
   }
 }
 
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
+@keyframes pulseSoft {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
   }
-
-  to {
+  50% {
     opacity: 1;
-    transform: translateY(0);
+    transform: scale(1.04);
   }
 }
 
-.hero-content {
-  animation: fadeUp .8s ease both;
+@keyframes signalFlow {
+  0% {
+    stroke-dashoffset: 120;
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.25;
+  }
 }
 
-.hero-visual {
-  animation: fadeUp 1s ease both;
+@keyframes dustDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.14;
+  }
+  50% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(28px, -42px, 0);
+    opacity: 0.18;
+  }
 }
 
-.principle-card,
-.skill-card,
-.project-card,
-.experience-card,
-.education-card {
-  animation: fadeUp .7s ease both;
+@keyframes equaliser {
+  0%,
+  100% {
+    transform: scaleY(0.75);
+  }
+  50% {
+    transform: scaleY(1.08);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -42,8 +63,8 @@
   *::before,
   *::after {
     scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
+    animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

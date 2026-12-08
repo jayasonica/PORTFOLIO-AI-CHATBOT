@@ -1,9 +1,10 @@
 
 import { useState } from 'react';
-
+import AmbientParticles from './components/AmbientParticles';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
+import Chatbot from './components/Chatbot';
 
 import Hero from './sections/Hero';
 import About from './sections/About';
@@ -31,6 +32,8 @@ export default function App() {
 
   return (
     <div className="app-shell" data-theme={theme}>
+      <AmbientParticles />
+
       <Navbar
         theme={theme}
         onToggleTheme={toggleTheme}
@@ -48,6 +51,7 @@ export default function App() {
 
       <Footer />
       <ScrollToTop />
+      <Chatbot />
     </div>
   );
 }
