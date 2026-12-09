@@ -4659,3 +4659,142 @@ p {
   border-color: var(--primary-light);
   color: var(--primary-fg);
 }
+
+
+/* CONTACT FORM */
+
+.contact-form-wrapper {
+  width: 100%;
+  max-width: 850px;
+  margin: 65px auto;
+  padding: 35px;
+  border: 1px solid rgba(155, 118, 255, 0.25);
+  border-radius: 20px;
+  background: rgba(155, 118, 255, 0.045);
+  backdrop-filter: blur(16px);
+}
+
+.contact-form-heading {
+  margin-bottom: 28px;
+}
+
+.contact-form-heading h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 12px 0;
+}
+
+.contact-form-heading p {
+  opacity: 0.7;
+  line-height: 1.7;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.contact-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.contact-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.contact-form-field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.contact-form-field input,
+.contact-form-field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(155, 118, 255, 0.25);
+  border-radius: 10px;
+  background: rgba(20, 15, 35, 0.45);
+  color: inherit;
+  font: inherit;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-form-field input:focus,
+.contact-form-field textarea:focus {
+  border-color: #9b76ff;
+  box-shadow: 0 0 0 3px rgba(155, 118, 255, 0.12);
+}
+
+.contact-form-field input::placeholder,
+.contact-form-field textarea::placeholder {
+  color: currentColor;
+  opacity: 0.4;
+}
+
+.contact-form-field textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.contact-submit-btn {
+  align-self: flex-start;
+  min-width: 175px;
+  justify-content: center;
+  gap: 10px;
+}
+
+.contact-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.contact-spinner {
+  animation: contact-spin 1s linear infinite;
+}
+
+@keyframes contact-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.contact-form-status {
+  padding: 13px 16px;
+  border-radius: 9px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.contact-form-status.success {
+  color: #42d99b;
+  background: rgba(66, 217, 155, 0.09);
+  border: 1px solid rgba(66, 217, 155, 0.25);
+}
+
+.contact-form-status.error {
+  color: #ff7777;
+  background: rgba(255, 80, 80, 0.08);
+  border: 1px solid rgba(255, 80, 80, 0.25);
+}
+
+@media (max-width: 600px) {
+  .contact-form-wrapper {
+    padding: 22px 17px;
+    margin: 40px auto;
+  }
+
+  .contact-form-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .contact-submit-btn {
+    width: 100%;
+  }
+}
