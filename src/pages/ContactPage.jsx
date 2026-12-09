@@ -1,4 +1,6 @@
+
 import { useState } from 'react';
+import emailjs from '@emailjs/browser';
 import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
@@ -17,13 +19,20 @@ import PageTransition from '../components/motion/PageTransition';
 
 export default function ContactPage() {
   const [copied, setCopied] = useState(false);
+
   const [formState, setFormState] = useState({
     name: '',
     email: '',
     subject: '',
     message: ''
   });
-  const [formStatus, setFormStatus] = useState('');
+
+  const [formStatus, setFormStatus] = useState({
+    type: '',
+    message: ''
+  });
+
+  const [sending, setSending] = useState(false);
 
   const contactLinks = [
     {
@@ -58,37 +67,88 @@ export default function ContactPage() {
 
   const handleChange = (event) => {
     const { name, value } = event.target;
-    setFormState((prev) => ({ ...prev, [name]: value }));
-    if (formStatus) setFormStatus('');
+
+    setFormState((prev) => ({
+      ...prev,
+      [name]: value
+    }));
+
+    if (formStatus.message) {
+      setFormStatus({ type: '', message: '' });
+    }
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    const subject = encodeURIComponent(
-      formState.subject.trim() || `Portfolio Inquiry from ${formState.name.trim() || 'Visitor'}`
-    );
-    const body = encodeURIComponent(
-      `Name: ${formState.name.trim()}\nEmail: ${formState.email.trim()}\n\n${formState.message.trim()}`
-    );
 
-    window.location.href = `mailto:${personalData.email}?subject=${subject}&body=${body}`;
-    setFormStatus(
-      `Prepared email draft to ${personalData.email} in your mail client.`
-    );
+    if (sending) return;
+
+    setSending(true);
+    setFormStatus({ type: '', message: '' });
+
+    try {
+      const serviceID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+      const templateID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+      if (!serviceID || !templateID || !publicKey) {
+        throw new Error('EmailJS configuration is missing.');
+      }
+
+      await emailjs.send(
+        serviceID,
+        templateID,
+        {
+          from_name: formState.name.trim(),
+          from_email: formState.email.trim(),
+          subject: formState.subject.trim() || 'Portfolio Inquiry',
+          message: formState.message.trim()
+        },
+        {
+          publicKey
+        }
+      );
+
+      setFormStatus({
+        type: 'success',
+        message: 'Your message has been sent successfully! Thank you for reaching out.'
+      });
+
+      setFormState({
+        name: '',
+        email: '',
+        subject: '',
+        message: ''
+      });
+
+    } catch (error) {
+      console.error('EmailJS Error:', error);
+
+      setFormStatus({
+        type: 'error',
+        message: 'Unable to send your message. Please try again or contact me directly by email.'
+      });
+
+    } finally {
+      setSending(false);
+    }
   };
 
   const isFormValid =
     formState.name.trim() &&
     formState.email.trim() &&
+    formState.subject.trim() &&
     formState.message.trim();
 
   return (
     <PageTransition>
       <section className="section page-hero-section contact-section">
         <div className="section-atmosphere contact-atmosphere" aria-hidden="true" />
+
         <div className="section-container">
           <div className="page-header-block">
             <span className="section-label">GET IN TOUCH</span>
+
             <SplitText
               tag="h1"
               text="Let's Connect & Collaborate"
@@ -102,6 +162,7 @@ export default function ContactPage() {
               accentColor="var(--primary)"
               textAlign="left"
             />
+
             <p className="section-subcopy">
               Interested in AI, Machine Learning, Generative AI, and building
               meaningful technology solutions? Feel free to connect with me.
@@ -109,7 +170,9 @@ export default function ContactPage() {
           </div>
 
           <div className="contact-page-grid">
+
             {/* Left: Interactive Contact Form */}
+
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
@@ -125,43 +188,54 @@ export default function ContactPage() {
                 </div>
 
                 <h2>Send a Message</h2>
+
                 <p className="contact-form-intro">
-                  Compose a message below to open a pre-filled email draft
-                  directly to {personalData.email}.
+                  Fill in the details below to send a message directly to my inbox.
                 </p>
 
                 <form className="contact-form" onSubmit={handleSubmit}>
                   <div className="contact-form-row">
+
                     <label className="contact-field">
-                      <span>Your Name</span>
+                      <span>Your First Name</span>
+
                       <input
                         type="text"
                         name="name"
                         required
+                        maxLength={80}
                         value={formState.name}
                         onChange={handleChange}
-                        placeholder="Enter your name"
+                        placeholder="Enter your first name"
+                        autoComplete="given-name"
                       />
                     </label>
 
                     <label className="contact-field">
                       <span>Your Email</span>
+
                       <input
                         type="email"
                         name="email"
                         required
+                        maxLength={254}
                         value={formState.email}
                         onChange={handleChange}
                         placeholder="you@example.com"
+                        autoComplete="email"
                       />
                     </label>
+
                   </div>
 
                   <label className="contact-field">
                     <span>Subject</span>
+
                     <input
                       type="text"
                       name="subject"
+                      required
+                      maxLength={150}
                       value={formState.subject}
                       onChange={handleChange}
                       placeholder="AI / ML Collaboration, Project Inquiry..."
@@ -170,10 +244,12 @@ export default function ContactPage() {
 
                   <label className="contact-field">
                     <span>Message</span>
+
                     <textarea
                       name="message"
                       rows={5}
                       required
+                      maxLength={3000}
                       value={formState.message}
                       onChange={handleChange}
                       placeholder="Share what you'd like to discuss..."
@@ -181,14 +257,18 @@ export default function ContactPage() {
                   </label>
 
                   <div className="contact-form-actions">
+
                     <Magnet>
                       <button
                         type="submit"
                         className="btn btn-primary"
-                        disabled={!isFormValid}
+                        disabled={!isFormValid || sending}
                       >
                         <Send size={16} aria-hidden="true" />
-                        <span>Open Email Draft</span>
+
+                        <span>
+                          {sending ? 'Sending Message...' : 'Send Message'}
+                        </span>
                       </button>
                     </Magnet>
 
@@ -209,18 +289,25 @@ export default function ContactPage() {
                         </>
                       )}
                     </button>
+
                   </div>
 
-                  {formStatus && (
-                    <p className="contact-form-feedback" role="status">
-                      {formStatus}
+                  {formStatus.message && (
+                    <p
+                      className={`contact-form-feedback ${formStatus.type}`}
+                      role="status"
+                      aria-live="polite"
+                    >
+                      {formStatus.message}
                     </p>
                   )}
+
                 </form>
               </InteractiveStage>
             </motion.div>
 
             {/* Right: Channels & Social Links */}
+
             <motion.div
               className="contact-sidebar"
               initial={{ opacity: 0, y: 18 }}
@@ -228,7 +315,9 @@ export default function ContactPage() {
               transition={{ duration: 0.45, delay: 0.08 }}
             >
               <InteractiveStage className="contact-channels-panel" intensity={3}>
-                <h3>Let&apos;s Build Something Intelligent</h3>
+
+                <h3>Let's Build Something Intelligent</h3>
+
                 <p>
                   I am interested in connecting with developers, technology
                   enthusiasts, and professionals working in AI, Machine Learning,
@@ -255,6 +344,7 @@ export default function ContactPage() {
                         <span className="contact-link-icon" aria-hidden="true">
                           <Icon size={18} />
                         </span>
+
                         <div className="contact-link-text">
                           <span>{label}</span>
                           <strong>{value}</strong>
@@ -274,14 +364,17 @@ export default function ContactPage() {
                   <span className="detail-index">SOCIAL PROFILES</span>
                   <SocialLinks />
                 </div>
+
               </InteractiveStage>
             </motion.div>
+
           </div>
 
           <div className="career-objective">
             <span className="section-label">PROFESSIONAL CLOSING STATEMENT</span>
             <p>{personalData.careerObjective}</p>
           </div>
+
         </div>
       </section>
     </PageTransition>
