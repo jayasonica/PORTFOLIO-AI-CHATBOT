@@ -351,20 +351,22 @@ export default function HolographicNeuralScene({
       }
     };
 
-    const clock = new THREE.Clock();
+    const timer = new THREE.Timer();
+    timer.connect(document);
 
     function renderStatic() {
       rootGroup.rotation.set(0.18, 0.42, 0);
       renderer.render(scene, camera);
     }
 
-    function animate() {
+    function animate(timestamp) {
       if (!isVisible || !isTabActive || reducedMotion) {
         rafId = 0;
         return;
       }
 
-      const t = clock.getElapsedTime();
+      timer.update(timestamp);
+      const t = timer.getElapsed();
       const modeBoost = modeRef.current === 0 ? 1.15 : modeRef.current === 2 ? 0.9 : 1;
 
       pointer.currentX += (pointer.targetX - pointer.currentX) * 0.06;
@@ -418,6 +420,7 @@ export default function HolographicNeuralScene({
       motionQuery.removeEventListener('change', handleMotionChange);
 
       disposables.forEach((item) => item.dispose?.());
+      timer.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);

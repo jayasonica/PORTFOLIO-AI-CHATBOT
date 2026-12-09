@@ -17,6 +17,8 @@ import SplitText from '../components/motion/SplitText';
 import Magnet from '../components/motion/Magnet';
 import PageTransition from '../components/motion/PageTransition';
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export default function ContactPage() {
   const [copied, setCopied] = useState(false);
 
@@ -83,27 +85,50 @@ export default function ContactPage() {
 
     if (sending) return;
 
+    const trimmedName = formState.name.trim();
+    const trimmedEmail = formState.email.trim();
+    const trimmedSubject = formState.subject.trim();
+    const trimmedMessage = formState.message.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedSubject || !trimmedMessage) {
+      setFormStatus({
+        type: 'error',
+        message: 'Please fill in your name, email address, subject, and message.'
+      });
+      return;
+    }
+
+    if (!EMAIL_REGEX.test(trimmedEmail)) {
+      setFormStatus({
+        type: 'error',
+        message: 'Please enter a valid email address.'
+      });
+      return;
+    }
+
     setSending(true);
     setFormStatus({ type: '', message: '' });
 
     try {
-      const serviceID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-      const templateID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+      const serviceID = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
+      const templateID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim();
+      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim();
 
       if (!serviceID || !templateID || !publicKey) {
         throw new Error('EmailJS configuration is missing.');
       }
 
+      const templateParams = {
+        from_name: trimmedName,
+        from_email: trimmedEmail,
+        subject: trimmedSubject || 'Portfolio Inquiry',
+        message: trimmedMessage
+      };
+
       await emailjs.send(
         serviceID,
         templateID,
-        {
-          from_name: formState.name.trim(),
-          from_email: formState.email.trim(),
-          subject: formState.subject.trim() || 'Portfolio Inquiry',
-          message: formState.message.trim()
-        },
+        templateParams,
         {
           publicKey
         }
@@ -120,19 +145,18 @@ export default function ContactPage() {
         subject: '',
         message: ''
       });
-
-    }    catch (error) {
-      console.error("EmailJS Error Details:", {
+    } catch (error) {
+      console.error('EmailJS Error Details:', {
         status: error?.status,
         text: error?.text,
-        message: error?.message,
+        message: error?.message
       });
 
       setFormStatus({
-        type: "error",
-        message: `Email error (${error?.status || "Unknown"}): ${
-          error?.text || error?.message || "Please check the console."
-        }`,
+        type: 'error',
+        message: `Email error (${error?.status || 'Unknown'}): ${
+          error?.text || error?.message || 'Please try again.'
+        }`
       });
     } finally {
       setSending(false);
@@ -141,7 +165,7 @@ export default function ContactPage() {
 
   const isFormValid =
     formState.name.trim() &&
-    formState.email.trim() &&
+    EMAIL_REGEX.test(formState.email.trim()) &&
     formState.subject.trim() &&
     formState.message.trim();
 
