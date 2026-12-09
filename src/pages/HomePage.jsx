@@ -7,7 +7,6 @@ import {
   BrainCircuit,
   Briefcase,
   Code2,
-  Cpu,
   Database,
   GraduationCap,
   Mail,
@@ -20,6 +19,7 @@ import SocialLinks from '../components/SocialLinks';
 import InteractiveStage from '../components/InteractiveStage';
 import ProjectVisual from '../components/ProjectVisual';
 import GradientASCII from '../components/GradientASCII';
+import MagicRings from '../components/MagicRings';
 import SplitText from '../components/motion/SplitText';
 import SpotlightCard from '../components/motion/SpotlightCard';
 import { GlowCard } from '../components/ui/spotlight-card';
@@ -30,24 +30,6 @@ import HolographicFallback from '../components/three/HolographicFallback';
 const HolographicNeuralScene = lazy(
   () => import('../components/three/HolographicNeuralScene')
 );
-
-const neuralModes = [
-  {
-    label: 'LLMs & RAG',
-    telemetry: 'FAISS · BM25 · CROSS-ENCODER',
-    coreLabel: 'RAG'
-  },
-  {
-    label: 'NLP & ML',
-    telemetry: 'TRANSFORMERS · BERT · SCIKIT-LEARN',
-    coreLabel: 'AI'
-  },
-  {
-    label: 'Full-Stack AI',
-    telemetry: 'PYTHON · FASTAPI · REACT · FLUTTER',
-    coreLabel: 'SYS'
-  }
-];
 
 const technicalHighlights = [
   {
@@ -81,7 +63,6 @@ const technicalHighlights = [
 ];
 
 export default function HomePage({ theme = 'dark' }) {
-  const [activeMode, setActiveMode] = useState(1);
   const [featuredIdx, setFeaturedIdx] = useState(0);
   const [isMobile, setIsMobile] = useState(
     () => typeof window !== 'undefined' && window.innerWidth < 768
@@ -94,7 +75,6 @@ export default function HomePage({ theme = 'dark' }) {
   }, []);
 
   const isLight = theme === 'light';
-  const currentMode = neuralModes[activeMode];
   const featuredProject = projectsData[featuredIdx];
   const latestExp = experienceData[0];
 
@@ -193,58 +173,49 @@ export default function HomePage({ theme = 'dark' }) {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           >
-            <InteractiveStage className="neural-stage" intensity={7}>
-              <span className="hud-corner tl" aria-hidden="true" />
-              <span className="hud-corner tr" aria-hidden="true" />
-              <span className="hud-corner bl" aria-hidden="true" />
-              <span className="hud-corner br" aria-hidden="true" />
-
-              <div className="neural-stage-header">
-                <div className="neural-stage-dots" aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                </div>
-                <span className="neural-telemetry-id">
-                  <Cpu size={12} aria-hidden="true" />
-                  {currentMode.telemetry}
-                </span>
-              </div>
-
-              <div className="neural-canvas-wrap holo-stage-wrap">
-                <div className="holo-ambient-aura" aria-hidden="true" />
-                <Suspense
-                  fallback={
-                    <HolographicFallback coreLabel={currentMode.coreLabel} />
-                  }
-                >
-                  <HolographicNeuralScene
-                    theme={theme}
-                    activeMode={activeMode}
-                    coreLabel={currentMode.coreLabel}
-                  />
-                </Suspense>
-                <div className="holo-core-overlay" aria-hidden="true">
-                  <span>{currentMode.coreLabel}</span>
-                </div>
-              </div>
-
-              <div className="neural-stage-footer" role="tablist" aria-label="AI Core Domains">
-                {neuralModes.map((mode, idx) => (
-                  <button
-                    key={mode.label}
-                    type="button"
-                    role="tab"
-                    aria-selected={activeMode === idx}
-                    className={`neural-pill ${activeMode === idx ? 'is-active' : ''}`}
-                    onClick={() => setActiveMode(idx)}
-                    onMouseEnter={() => setActiveMode(idx)}
-                  >
-                    {mode.label}
-                  </button>
-                ))}
-              </div>
-            </InteractiveStage>
+            <div className="hero-rings-portal" aria-hidden="true">
+              <MagicRings
+                color="#800020"
+                colorTwo="#8F7184"
+                motion="pulse"
+                ringCount={isMobile ? 6 : 7}
+                speed={0.65}
+                lineThickness={1.7}
+                glow={isLight ? 0.85 : 1.1}
+                baseRadius={0.30}
+                radiusStep={0.18}
+                expansion={0.22}
+                taper={1.2}
+                rotation={-12}
+                spin={0.08}
+                tilt={12}
+                dispersion={0}
+                grain={0.025}
+                opacity={isLight ? 0.72 : 0.85}
+                followMouse={!isMobile}
+                mouseInfluence={0.12}
+                hoverScale={1.08}
+                hoverIntensity={0.8}
+                parallax={0.035}
+                clickBurst={true}
+                intro={true}
+                theme={isLight ? 'light' : 'dark'}
+                maxDevicePixelRatio={isMobile ? 1 : 1.5}
+              />
+            </div>
+            <div className="neural-canvas-wrap holo-stage-wrap">
+              <div className="holo-ambient-aura" aria-hidden="true" />
+              <Suspense
+                fallback={
+                  <HolographicFallback />
+                }
+              >
+                <HolographicNeuralScene
+                  theme={theme}
+                  activeMode={1}
+                />
+              </Suspense>
+            </div>
           </motion.div>
         </div>
       </section>

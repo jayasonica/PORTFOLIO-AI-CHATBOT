@@ -7,7 +7,7 @@ const MAX_RINGS = 12;
 const MAX_BURSTS = 3;
 const SLOTS = MAX_RINGS + MAX_BURSTS;
 
-const SEGMENTS = 128;
+const SEGMENTS = 160;
 
 const FULLSCREEN = `
 const vec2 corners[3] = vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0));
@@ -258,9 +258,15 @@ const PASSES = ['glow', 'compose', 'line'];
 const MOTIONS = ['pulse', 'ripple', 'breathe'];
 const CYCLE = 3.45;
 const STAGGER = 0.5;
-const DEPTH = 2.6;
-const BURST_LIFE = 1.1;
+const DEPTH = 3.2;
+const BURST_LIFE = 1.25;
 const BURST_SPEED = 0.9;
+
+const computeFit = s => {
+  const maxRadius = s.baseRadius + Math.max(0, s.ringCount - 1) * s.radiusStep + Math.max(0, s.expansion);
+  const scale = Math.max(1, (maxRadius * Math.max(1, s.hoverScale * 0.96) + 0.04) / 0.485);
+  return { maxRadius, scale };
+};
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
@@ -435,9 +441,9 @@ const MagicRings = ({
     maxRatio: clamp(maxDevicePixelRatio, 0.5, 3)
   };
   const settingsRef = useRef(settings);
-  settingsRef.current = settings;
 
   useEffect(() => {
+    settingsRef.current = settings;
     wakeRef.current?.();
   });
 
@@ -507,7 +513,7 @@ const MagicRings = ({
     const shape = new Float32Array(SLOTS * 4);
     const frameData = new Float32Array(SLOTS * 4);
     const tints = new Float32Array(SLOTS * 4);
-    const size = { width: 1, height: 1, ratio: 1, unit: 1 };
+    const size = { width: 1, height: 1, ratio: 1, unit: 1, fit: 1 };
     const pointer = { x: 0, y: 0, inside: false, touch: false };
     const spring = { x: 0, y: 0, vx: 0, vy: 0, hover: 0, hoverVelocity: 0 };
     const bursts = [];
@@ -547,7 +553,8 @@ const MagicRings = ({
         canvas.width = width;
         canvas.height = height;
       }
-      Object.assign(size, { width, height, ratio, unit: Math.max(1, Math.min(width, height)) });
+      const { scale: fit } = computeFit(s);
+      Object.assign(size, { width, height, ratio, fit, unit: Math.max(1, Math.min(width, height) / fit) });
       const glowWidth = Math.max(1, Math.ceil(width / 2));
       const glowHeight = Math.max(1, Math.ceil(height / 2));
       if (glowSize.width === glowWidth && glowSize.height === glowHeight) return;
@@ -637,7 +644,8 @@ const MagicRings = ({
       let shiftMax = 0;
       const place = (radius, life, cut, angle, shiftX, shiftY, mix, width) => {
         if (life <= 0.002) return;
-        const gain = 10 * radius * cut * cut * cut;
+        const normalizedRadius = radius / size.fit;
+        const gain = 10 * normalizedRadius * cut * cut * cut;
         shape.set([radius, life, gain, gain > 6.2 ? Math.cbrt(6.2 / gain) : 2], slots * 4);
         frameData.set([shiftX, shiftY, Math.cos(angle), Math.sin(angle)], slots * 4);
         tints.set(
@@ -655,16 +663,19 @@ const MagicRings = ({
         slots++;
       };
 
+      const burstSpeed = BURST_SPEED * Math.max(1, size.fit * 0.55);
+      const burstBand = 0.08 * Math.max(1, size.fit * 0.6);
+
       for (let index = 0; index < count; index++) {
         const state = ringState(s, index, count);
         let radius = state.radius * scale;
         let life = state.life;
         for (const burst of bursts) {
           const age = clock - burst.start;
-          const wave = (burst.radius + age * BURST_SPEED) * scale;
+          const wave = (burst.radius + age * burstSpeed) * scale;
           const fade = Math.pow(Math.max(0, 1 - age / BURST_LIFE), 1.5);
-          const gap = (wave - radius) / 0.08;
-          radius += 0.04 * Math.exp(-gap * gap) * fade;
+          const gap = (wave - radius) / burstBand;
+          radius += 0.04 * size.fit * Math.exp(-gap * gap) * fade;
           life = Math.min(1.6, life + 0.9 * Math.exp(-gap * gap * 1.6) * fade);
         }
         const cut = Math.pow(s.taper, state.virtual) / Math.max(0.08, state.opening);
@@ -674,7 +685,7 @@ const MagicRings = ({
       for (const burst of bursts) {
         const age = clock - burst.start;
         const fade = Math.pow(Math.max(0, 1 - age / BURST_LIFE), 1.5);
-        const radius = (burst.radius + age * BURST_SPEED) * scale;
+        const radius = (burst.radius + age * burstSpeed) * scale;
         place(radius, 1.5 * fade, 0.85, s.rotation, 0, 0, clamp(age / BURST_LIFE, 0, 1), 1.15);
       }
 
@@ -687,16 +698,18 @@ const MagicRings = ({
       const [glowProgram, composeProgram, lineProgram] = stage.programs;
       if (!glowProgram || !composeProgram || !lineProgram) return;
 
+      const fitScale = size.fit;
       const glowScale = (s.light ? 0.3 : 1) * (1 - s.dispersion * 0.45);
-      const outer = 0.012 + 0.033 * s.glow;
+      const outer = (0.012 + 0.033 * s.glow) * fitScale;
       const innerAmount = 0.5 * Math.min(1, s.glow) * glowScale;
       const outerAmount = 0.9 * s.glow * glowScale;
-      const range = outer * 4.5 + 0.008;
+      const range = outer * 4.5 + 0.008 * fitScale;
       const split = s.dispersion * 0.03;
-      const margin = range + split * highest + shiftMax + 0.01;
+      const margin = range + split * highest + shiftMax + 0.01 * fitScale;
       const width = s.lineThickness * size.ratio;
       const reach = width * (1 + 0.45 * s.hoverIntensity) * 1.15 + 1.5;
       const cursor = project(view.inverse, pointer.x, pointer.y);
+      const hoverFalloff = 1 / (0.03 * fitScale * fitScale);
 
       const shared = program => {
         const u = program.uniforms;
@@ -708,7 +721,7 @@ const MagicRings = ({
         gl.uniform4fv(u.uShape, shape);
         gl.uniform4fv(u.uFrame, frameData);
         gl.uniform4fv(u.uTint, tints);
-        gl.uniform4f(u.uHover, cursor[0] - center[0], cursor[1] - center[1], hover * s.hoverIntensity, 1 / 0.03);
+        gl.uniform4f(u.uHover, cursor[0] - center[0], cursor[1] - center[1], hover * s.hoverIntensity, hoverFalloff);
         gl.uniform1f(u.uSplit, split);
         gl.uniform1f(u.uOpacity, s.opacity);
         return u;
@@ -814,7 +827,8 @@ const MagicRings = ({
         event.clientX <= rect.right &&
         event.clientY >= rect.top &&
         event.clientY <= rect.bottom;
-      const unit = Math.max(1, Math.min(rect.width, rect.height));
+      const { scale: fit } = computeFit(settingsRef.current);
+      const unit = Math.max(1, Math.min(rect.width, rect.height) / fit);
       return {
         x: (event.clientX - rect.left - rect.width / 2) / unit,
         y: (rect.top + rect.height / 2 - event.clientY) / unit,
@@ -891,9 +905,11 @@ const MagicRings = ({
 
     resize();
     select(false);
+    container.dataset.webgl = 'ready';
     wake();
 
     return () => {
+      delete container.dataset.webgl;
       cancelAnimationFrame(raf);
       wakeRef.current = null;
       resizeObserver.disconnect();
@@ -940,6 +956,7 @@ const MagicRings = ({
 
   return (
     <div ref={containerRef} className={`magic-rings${className ? ` ${className}` : ''}`} style={style}>
+      <div className="magic-rings__fallback" aria-hidden="true" />
       <canvas ref={canvasRef} className="magic-rings__canvas" aria-hidden="true" />
     </div>
   );
