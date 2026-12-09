@@ -153,9 +153,9 @@ export default function Hero() {
               >
                 <defs>
                   <linearGradient id="coreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#b8d0de" />
-                    <stop offset="55%" stopColor="#536f80" />
-                    <stop offset="100%" stopColor="#8299a8" />
+                    <stop offset="0%" stopColor="#e6e8e6" />
+                    <stop offset="55%" stopColor="#a52a4a" />
+                    <stop offset="100%" stopColor="#800020" />
                   </linearGradient>
                 </defs>
 

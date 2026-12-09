@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Sparkles } from 'lucide-react';
+import BrandLogo from './BrandLogo';
 import personalData from '../data/personalData';
 
 const footerLinks = [
@@ -17,7 +17,7 @@ export default function Footer() {
       <div className="container footer-inner">
         <Link className="brand" to="/" aria-label="Back to home">
           <span className="brand-mark">
-            <Sparkles size={16} />
+            <BrandLogo />
           </span>
           <span className="brand-name">
             {personalData.firstName}

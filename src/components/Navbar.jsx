@@ -7,9 +7,9 @@ import {
   FolderGit2,
   Home,
   Mail,
-  Sparkles,
   User
 } from 'lucide-react';
+import BrandLogo from './BrandLogo';
 import ThemeToggle from './ThemeToggle';
 import { NavBar as TubelightNavBar } from './ui/tubelight-navbar';
 
@@ -37,7 +37,7 @@ export default function Navbar({ theme, onToggleTheme }) {
       <nav className="navbar container" aria-label="Primary navigation">
         <Link className="brand" to="/">
           <span className="brand-mark">
-            <Sparkles size={17} />
+            <BrandLogo />
           </span>
           <span className="brand-name">
             Jaya Sonica<span>.</span>

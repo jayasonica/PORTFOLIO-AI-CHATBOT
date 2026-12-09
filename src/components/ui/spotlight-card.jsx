@@ -1,12 +1,11 @@
 import { useEffect, useRef } from 'react';
 
 const glowColorMap = {
-  steel: { base: 202, spread: 22, saturation: 32 },
-  stone: { base: 32, spread: 16, saturation: 18 },
-  blue: { base: 202, spread: 22, saturation: 32 },
-  green: { base: 140, spread: 36, saturation: 30 },
-  red: { base: 0, spread: 200, saturation: 30 },
-  orange: { base: 30, spread: 200, saturation: 25 }
+  burgundy: { base: 345, spread: 10, saturation: 86 },
+  deep: { base: 348, spread: 8, saturation: 78 },
+  green: { base: 140, spread: 36, saturation: 65 },
+  red: { base: 345, spread: 10, saturation: 82 },
+  orange: { base: 348, spread: 8, saturation: 76 }
 };
 
 const sizeClassMap = {
@@ -18,7 +17,7 @@ const sizeClassMap = {
 export function GlowCard({
   children,
   className = '',
-  glowColor = 'steel',
+  glowColor = 'burgundy',
   size = 'md',
   width,
   height,
@@ -47,7 +46,7 @@ export function GlowCard({
     return () => document.removeEventListener('pointermove', syncPointer);
   }, []);
 
-  const { base, spread, saturation } = glowColorMap[glowColor] || glowColorMap.steel;
+  const { base, spread, saturation } = glowColorMap[glowColor] || glowColorMap.burgundy;
 
   const inlineStyles = {
     '--base': base,

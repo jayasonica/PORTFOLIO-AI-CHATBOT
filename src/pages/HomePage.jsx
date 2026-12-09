@@ -1,4 +1,4 @@
-import { Suspense, lazy, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -19,6 +19,7 @@ import experienceData from '../data/experienceData';
 import SocialLinks from '../components/SocialLinks';
 import InteractiveStage from '../components/InteractiveStage';
 import ProjectVisual from '../components/ProjectVisual';
+import GradientASCII from '../components/GradientASCII';
 import SplitText from '../components/motion/SplitText';
 import SpotlightCard from '../components/motion/SpotlightCard';
 import { GlowCard } from '../components/ui/spotlight-card';
@@ -82,7 +83,17 @@ const technicalHighlights = [
 export default function HomePage({ theme = 'dark' }) {
   const [activeMode, setActiveMode] = useState(1);
   const [featuredIdx, setFeaturedIdx] = useState(0);
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth < 768
+  );
 
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  const isLight = theme === 'light';
   const currentMode = neuralModes[activeMode];
   const featuredProject = projectsData[featuredIdx];
   const latestExp = experienceData[0];
@@ -91,8 +102,33 @@ export default function HomePage({ theme = 'dark' }) {
     <PageTransition>
       {/* 1. HERO SECTION */}
       <section className="hero">
-        <div className="section-atmosphere hero-atmosphere" aria-hidden="true" />
-        <div className="hero-bg-grid" aria-hidden="true" />
+        <div className="hero-ascii-layer" aria-hidden="true">
+          <GradientASCII
+            colors={['#5C0017', '#800020', '#8F7184', '#B6A0AE']}
+            shape="horizon"
+            characters=" .:-=+xX0S8#@"
+            cellSize={isMobile ? 22 : 18}
+            density={isMobile ? 0.62 : 0.72}
+            glyphOpacity={isLight ? 0.48 : 0.78}
+            gradientOpacity={isLight ? 0.36 : 0.65}
+            glow={isLight ? 0.08 : 0.18}
+            depthOfField={0.12}
+            flicker={0.08}
+            softness={0.65}
+            scale={1.1}
+            flow={0.35}
+            speed={0.35}
+            grain={0.04}
+            variation={0.2}
+            mouseInteraction
+            scrambleRadius={0.1}
+            clickEffect="wave"
+            intro
+            lightMode={isLight}
+            dpr={isMobile ? 1.25 : 2}
+          />
+        </div>
+        <div className="hero-scrim" aria-hidden="true" />
 
         <div className="container hero-container">
           <motion.div
@@ -117,7 +153,7 @@ export default function HomePage({ theme = 'dark' }) {
               staggerFrom="start"
               trigger="load"
               hoverEffect="lift"
-              accentColor="var(--primary)"
+              accentColor="var(--primary-light)"
               textAlign="left"
             />
 
@@ -381,7 +417,7 @@ export default function HomePage({ theme = 'dark' }) {
                 >
                   <GlowCard
                     customSize
-                    glowColor={idx % 2 === 0 ? 'steel' : 'stone'}
+                    glowColor={idx % 2 === 0 ? 'burgundy' : 'deep'}
                     className="highlight-card"
                   >
                     <span className="skill-icon-box" aria-hidden="true">

@@ -2,7 +2,6 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import LivingBackground from './components/LivingBackground';
-import AmbientParticles from './components/AmbientParticles';
 import ScrollProgress from './components/ScrollProgress';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -46,7 +45,6 @@ export default function App() {
         <ScrollToTopOnRoute />
         <ScrollProgress />
         <LivingBackground theme={theme} />
-        <AmbientParticles />
 
         <Navbar theme={theme} onToggleTheme={toggleTheme} />
 

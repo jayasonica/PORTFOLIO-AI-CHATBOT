@@ -97,15 +97,15 @@ export default function HolographicNeuralScene({
     const ambient = new THREE.AmbientLight(0xffffff, isLight ? 0.9 : 0.55);
     scene.add(ambient);
 
-    const iceLight = new THREE.PointLight(0xb8d0de, 16, 14);
-    iceLight.position.set(-2.6, 2.2, 2.8);
-    scene.add(iceLight);
+    const burgundyLight = new THREE.PointLight(0xa52a4a, 20, 14);
+    burgundyLight.position.set(-2.6, 2.2, 2.8);
+    scene.add(burgundyLight);
 
-    const steelLight = new THREE.PointLight(0x8299a8, 15, 14);
-    steelLight.position.set(2.6, -1.8, 2.6);
-    scene.add(steelLight);
+    const deepBurgundyLight = new THREE.PointLight(0x800020, 18, 14);
+    deepBurgundyLight.position.set(2.6, -1.8, 2.6);
+    scene.add(deepBurgundyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xf8fafc, isLight ? 1.4 : 1.1);
+    const rimLight = new THREE.DirectionalLight(0xe6e8e6, isLight ? 1.4 : 1.15);
     rimLight.position.set(1.5, 3, 2);
     scene.add(rimLight);
 
@@ -123,9 +123,9 @@ export default function HolographicNeuralScene({
     const nodeColors = new Float32Array(nodeCount * 3);
     const nodesVec = [];
 
-    const cIce = new THREE.Color(isLight ? '#536f80' : '#b8d0de');
-    const cSteel = new THREE.Color(isLight ? '#303b43' : '#8299a8');
-    const cStone = new THREE.Color(isLight ? '#786b5e' : '#a49b90');
+    const cBurgundy = new THREE.Color(isLight ? '#800020' : '#a52a4a');
+    const cDeepBurgundy = new THREE.Color(isLight ? '#5c0017' : '#d96b86');
+    const cMauve = new THREE.Color(isLight ? '#8f7184' : '#b6a0ae');
 
     for (let i = 0; i < nodeCount; i += 1) {
       const hemisphere = i % 2 === 0 ? 1 : -1;
@@ -145,7 +145,7 @@ export default function HolographicNeuralScene({
       nodePositions[i * 3 + 1] = y;
       nodePositions[i * 3 + 2] = z;
 
-      const col = i % 3 === 0 ? cIce : i % 3 === 1 ? cStone : cSteel;
+      const col = i % 5 === 0 ? cMauve : i % 2 === 0 ? cBurgundy : cDeepBurgundy;
       nodeColors[i * 3] = col.r;
       nodeColors[i * 3 + 1] = col.g;
       nodeColors[i * 3 + 2] = col.b;
@@ -184,8 +184,8 @@ export default function HolographicNeuralScene({
             nodesVec[j].y,
             nodesVec[j].z
           );
-          const colA = i % 3 === 0 ? cIce : cSteel;
-          const colB = j % 3 === 0 ? cIce : cStone;
+          const colA = i % 5 === 0 ? cMauve : cBurgundy;
+          const colB = j % 5 === 0 ? cMauve : cDeepBurgundy;
           lineCol.push(colA.r, colA.g, colA.b, colB.r, colB.g, colB.b);
         }
       }
@@ -211,7 +211,7 @@ export default function HolographicNeuralScene({
     // 3. Floating Transparent Glass Orb & Geodesic Hologram Cage
     const glassGeo = new THREE.SphereGeometry(1.44, 36, 36);
     const glassMat = new THREE.MeshPhysicalMaterial({
-      color: isLight ? 0xe8eef1 : 0x303b43,
+      color: isLight ? 0xe6e8e6 : 0x171b25,
       transparent: true,
       opacity: isLight ? 0.16 : 0.15,
       roughness: 0.08,
@@ -227,7 +227,7 @@ export default function HolographicNeuralScene({
 
     const cageGeo = new THREE.IcosahedronGeometry(1.48, 2);
     const cageMat = new THREE.MeshBasicMaterial({
-      color: isLight ? 0x536f80 : 0x8299a8,
+      color: isLight ? 0x800020 : 0xa52a4a,
       wireframe: true,
       transparent: true,
       opacity: isLight ? 0.14 : 0.16
@@ -239,7 +239,7 @@ export default function HolographicNeuralScene({
     // 4. Orbital Neon Holographic Rings
     const ringGeoA = new THREE.TorusGeometry(1.78, 0.012, 12, 96);
     const ringMatA = new THREE.MeshBasicMaterial({
-      color: isLight ? 0x536f80 : 0xb8d0de,
+      color: isLight ? 0x800020 : 0xa52a4a,
       transparent: true,
       opacity: isLight ? 0.48 : 0.58
     });
@@ -251,7 +251,7 @@ export default function HolographicNeuralScene({
 
     const ringGeoB = new THREE.TorusGeometry(1.96, 0.01, 12, 96);
     const ringMatB = new THREE.MeshBasicMaterial({
-      color: isLight ? 0x786b5e : 0xa49b90,
+      color: isLight ? 0x8f7184 : 0xb6a0ae,
       transparent: true,
       opacity: isLight ? 0.42 : 0.5
     });
@@ -275,7 +275,7 @@ export default function HolographicNeuralScene({
       dustPos[i * 3 + 1] = r * Math.cos(phi);
       dustPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
 
-      const c = i % 2 === 0 ? cIce : cStone;
+      const c = i % 3 === 0 ? cMauve : cBurgundy;
       dustCol[i * 3] = c.r;
       dustCol[i * 3 + 1] = c.g;
       dustCol[i * 3 + 2] = c.b;
