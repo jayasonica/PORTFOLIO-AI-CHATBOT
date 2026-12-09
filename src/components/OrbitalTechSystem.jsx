@@ -20,7 +20,7 @@ const innerOrbitTechs = [
     name: 'Python',
     category: 'Programming Languages',
     icon: Code2,
-    tone: 'emerald',
+    tone: 'steel',
     summary: 'Core language across AI pipelines, FastAPI services, and data analysis.'
   },
   {
@@ -29,7 +29,7 @@ const innerOrbitTechs = [
     name: 'PyTorch',
     category: 'AI & Machine Learning',
     icon: BrainCircuit,
-    tone: 'matrix',
+    tone: 'stone',
     summary: 'Deep learning fundamentals, tensor operations, and model experimentation.'
   },
   {
@@ -38,7 +38,7 @@ const innerOrbitTechs = [
     name: 'TensorFlow',
     category: 'AI & Machine Learning',
     icon: Cpu,
-    tone: 'emerald',
+    tone: 'steel',
     summary: 'Neural network training and machine learning workflows.'
   },
   {
@@ -47,7 +47,7 @@ const innerOrbitTechs = [
     name: 'FAISS',
     category: 'RAG & Vector Databases',
     icon: Layers,
-    tone: 'matrix',
+    tone: 'stone',
     summary: 'High-speed vector similarity search for Retrieval-Augmented Generation.'
   },
   {
@@ -56,7 +56,7 @@ const innerOrbitTechs = [
     name: 'Hugging Face Transformers',
     category: 'NLP & Transformers',
     icon: Sparkles,
-    tone: 'emerald',
+    tone: 'steel',
     summary: 'Transformer architectures including BERT, GPT-2, and T5.'
   }
 ];
@@ -68,7 +68,7 @@ const outerOrbitTechs = [
     name: 'React.js',
     category: 'Frontend Development',
     icon: Layout,
-    tone: 'matrix',
+    tone: 'stone',
     summary: 'Interactive user interfaces and responsive web applications.'
   },
   {
@@ -77,7 +77,7 @@ const outerOrbitTechs = [
     name: 'FastAPI',
     category: 'Backend Development',
     icon: Server,
-    tone: 'emerald',
+    tone: 'steel',
     summary: 'High-performance Python REST APIs powering AI applications.'
   },
   {
@@ -86,7 +86,7 @@ const outerOrbitTechs = [
     name: 'PostgreSQL',
     category: 'Databases & Developer Tools',
     icon: Database,
-    tone: 'matrix',
+    tone: 'stone',
     summary: 'Structured relational persistence and application database integration.'
   },
   {
@@ -95,7 +95,7 @@ const outerOrbitTechs = [
     name: 'JavaScript',
     category: 'Programming Languages',
     icon: Code2,
-    tone: 'emerald',
+    tone: 'steel',
     summary: 'Client-side interactivity and modern frontend architecture.'
   },
   {
@@ -104,7 +104,7 @@ const outerOrbitTechs = [
     name: 'Ollama',
     category: 'Generative AI & LLMs',
     icon: Bot,
-    tone: 'matrix',
+    tone: 'stone',
     summary: 'Local Large Language Model execution for grounded RAG answers.'
   },
   {
@@ -113,7 +113,7 @@ const outerOrbitTechs = [
     name: 'Scikit-learn',
     category: 'AI & Machine Learning',
     icon: BrainCircuit,
-    tone: 'emerald',
+    tone: 'steel',
     summary: 'TF-IDF pipelines, Logistic Regression, and classical ML evaluation.'
   },
   {
@@ -122,7 +122,7 @@ const outerOrbitTechs = [
     name: 'Microsoft Power BI',
     category: 'Data Analytics',
     icon: BarChart3,
-    tone: 'matrix',
+    tone: 'stone',
     summary: 'Business intelligence dashboards and KPI visual interpretation.'
   }
 ];
@@ -255,7 +255,7 @@ export default function OrbitalTechSystem({ onSelectTech }) {
 
         {/* Interactive HUD Readout */}
         <div className="orbital-inspector">
-          <span className="section-label">ORBITAL TECH MATRIX</span>
+          <span className="section-label">ORBITAL TECH SYSTEM</span>
 
           <div className="orbital-inspector-card">
             <div className="orbital-inspector-head">

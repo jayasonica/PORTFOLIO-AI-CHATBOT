@@ -381,7 +381,7 @@ export default function HomePage({ theme = 'dark' }) {
                 >
                   <GlowCard
                     customSize
-                    glowColor={idx % 2 === 0 ? 'emerald' : 'matrix'}
+                    glowColor={idx % 2 === 0 ? 'steel' : 'stone'}
                     className="highlight-card"
                   >
                     <span className="skill-icon-box" aria-hidden="true">

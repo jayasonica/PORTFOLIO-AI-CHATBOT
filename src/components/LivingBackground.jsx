@@ -46,8 +46,8 @@ export default function LivingBackground({ theme }) {
 
     const isLight = theme === 'light';
     const palette = isLight
-      ? ['8, 127, 91', '0, 163, 108', '18, 184, 134']
-      : ['57, 230, 165', '0, 255, 156', '163, 247, 209'];
+      ? ['83, 111, 128', '83, 99, 107', '120, 107, 94']
+      : ['184, 208, 222', '130, 153, 168', '164, 155, 144'];
 
     let nodes = [];
     let pulses = [];

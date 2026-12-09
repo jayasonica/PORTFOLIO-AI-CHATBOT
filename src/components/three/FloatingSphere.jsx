@@ -57,24 +57,24 @@ export default function FloatingSphere({ theme = 'dark' }) {
     const ambient = new THREE.AmbientLight(0xffffff, isLight ? 0.95 : 0.6);
     scene.add(ambient);
 
-    const emeraldLight = new THREE.PointLight(0x39e6a5, 16, 12);
-    emeraldLight.position.set(-2.2, 2.0, 2.5);
-    scene.add(emeraldLight);
+    const iceLight = new THREE.PointLight(0xb8d0de, 16, 12);
+    iceLight.position.set(-2.2, 2.0, 2.5);
+    scene.add(iceLight);
 
-    const matrixLight = new THREE.PointLight(0x00ff9c, 14, 12);
-    matrixLight.position.set(2.2, -1.6, 2.4);
-    scene.add(matrixLight);
+    const steelLight = new THREE.PointLight(0x8299a8, 14, 12);
+    steelLight.position.set(2.2, -1.6, 2.4);
+    scene.add(steelLight);
 
     const rootGroup = new THREE.Group();
     scene.add(rootGroup);
 
     const disposables = [];
 
-    // Core translucent emerald communication orb
+    // Core translucent Misty Mountain communication orb
     const orbGeo = new THREE.SphereGeometry(0.95, 32, 32);
     const orbMat = new THREE.MeshPhysicalMaterial({
-      color: isLight ? 0x10b981 : 0x0c2e22,
-      emissive: isLight ? 0x065f46 : 0x008f68,
+      color: isLight ? 0x8299a8 : 0x303b43,
+      emissive: isLight ? 0x536f80 : 0x536f80,
       emissiveIntensity: isLight ? 0.25 : 0.45,
       transparent: true,
       opacity: isLight ? 0.34 : 0.48,
@@ -90,7 +90,7 @@ export default function FloatingSphere({ theme = 'dark' }) {
     // Outer holographic wireframe icosahedron
     const cageGeo = new THREE.IcosahedronGeometry(1.12, 1);
     const cageMat = new THREE.MeshBasicMaterial({
-      color: isLight ? 0x087f5b : 0x39e6a5,
+      color: isLight ? 0x536f80 : 0x8299a8,
       wireframe: true,
       transparent: true,
       opacity: isLight ? 0.24 : 0.28
@@ -102,7 +102,7 @@ export default function FloatingSphere({ theme = 'dark' }) {
     // Two tilted communication signal rings
     const ringGeoA = new THREE.TorusGeometry(1.42, 0.012, 10, 72);
     const ringMatA = new THREE.MeshBasicMaterial({
-      color: isLight ? 0x00a36c : 0x00ff9c,
+      color: isLight ? 0x536f80 : 0xb8d0de,
       transparent: true,
       opacity: isLight ? 0.55 : 0.65
     });
@@ -114,7 +114,7 @@ export default function FloatingSphere({ theme = 'dark' }) {
 
     const ringGeoB = new THREE.TorusGeometry(1.56, 0.009, 10, 72);
     const ringMatB = new THREE.MeshBasicMaterial({
-      color: isLight ? 0x087f5b : 0x39e6a5,
+      color: isLight ? 0x786b5e : 0xa49b90,
       transparent: true,
       opacity: isLight ? 0.42 : 0.48
     });
@@ -128,7 +128,7 @@ export default function FloatingSphere({ theme = 'dark' }) {
     const nodeCount = isMobile ? 8 : 14;
     const nodeGeo = new THREE.SphereGeometry(0.052, 12, 12);
     const nodeMat = new THREE.MeshBasicMaterial({
-      color: isLight ? 0x087f5b : 0x00ff9c
+      color: isLight ? 0x536f80 : 0xb8d0de
     });
     disposables.push(nodeGeo, nodeMat);
 
@@ -156,7 +156,7 @@ export default function FloatingSphere({ theme = 'dark' }) {
       new THREE.Float32BufferAttribute(spokePositions, 3)
     );
     const spokeMat = new THREE.LineBasicMaterial({
-      color: isLight ? 0x00a36c : 0x39e6a5,
+      color: isLight ? 0x786b5e : 0xa49b90,
       transparent: true,
       opacity: isLight ? 0.35 : 0.42
     });
@@ -288,12 +288,12 @@ export default function FloatingSphere({ theme = 'dark' }) {
 
   if (!webglAvailable) {
     return (
-      <div className="floating-sphere-fallback">
-        <img
-          src="/assets/contact-emerald-orb.png"
-          alt="Futuristic floating emerald communication orb"
-          loading="lazy"
-        />
+      <div className="holo-fallback">
+        <div className="holo-fallback-orb">
+          <span className="holo-fallback-ring ring-1" />
+          <span className="holo-fallback-ring ring-2" />
+          <span className="holo-fallback-core">SYNC</span>
+        </div>
       </div>
     );
   }
