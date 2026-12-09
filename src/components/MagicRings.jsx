@@ -376,14 +376,14 @@ const project = (m, x, y) => {
 const MagicRings = ({
   color = '#A855F7',
   colorTwo = '#6366F1',
-  ringCount = 6,
+  ringCount = 8,
   motion = 'pulse',
   speed = 1,
   lineThickness = 2,
   glow = 1,
-  baseRadius = 0.35,
-  radiusStep = 0.1,
-  expansion = 0.1,
+  baseRadius = 0.28,
+  radiusStep = 0.14,
+  expansion = 0.18,
   taper = 1.5,
   rotation = 0,
   spin = 0,
@@ -545,7 +545,11 @@ const MagicRings = ({
 
     const resize = () => {
       const s = settingsRef.current;
-      const rect = container.getBoundingClientRect();
+      const canvasRect = canvas.getBoundingClientRect();
+      const rect =
+        canvasRect.width > 0 && canvasRect.height > 0
+          ? canvasRect
+          : container.getBoundingClientRect();
       const ratio = Math.min(window.devicePixelRatio || 1, s.maxRatio);
       const width = Math.max(1, Math.round(rect.width * ratio));
       const height = Math.max(1, Math.round(rect.height * ratio));
@@ -821,7 +825,11 @@ const MagicRings = ({
     wakeRef.current = refresh;
 
     const locate = event => {
-      const rect = container.getBoundingClientRect();
+      const canvasRect = canvas.getBoundingClientRect();
+      const rect =
+        canvasRect.width > 0 && canvasRect.height > 0
+          ? canvasRect
+          : container.getBoundingClientRect();
       const inside =
         event.clientX >= rect.left &&
         event.clientX <= rect.right &&

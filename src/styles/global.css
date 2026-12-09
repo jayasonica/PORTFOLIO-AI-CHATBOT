@@ -1007,7 +1007,7 @@ p {
   align-items: center;
   padding: 64px 0 88px;
   background: var(--bg);
-  overflow: hidden;
+  overflow: visible;
   isolation: isolate;
 }
 
@@ -1053,9 +1053,12 @@ p {
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
   align-items: center;
   gap: 56px;
+  overflow: visible;
 }
 
 .hero-content {
+  position: relative;
+  z-index: 2;
   max-width: 640px;
 }
 
@@ -1186,9 +1189,11 @@ p {
 /* Hero Neural Visual Stage */
 .hero-visual {
   position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
   min-height: 430px;
+  overflow: visible;
 }
 
 .hero-rings-portal {
@@ -1200,8 +1205,7 @@ p {
   transform: translate(-50%, -50%);
   z-index: 0;
   pointer-events: none;
-  mask-image: radial-gradient(circle at center, #000 84%, rgba(0, 0, 0, 0.78) 94%, transparent 100%);
-  -webkit-mask-image: radial-gradient(circle at center, #000 84%, rgba(0, 0, 0, 0.78) 94%, transparent 100%);
+  overflow: visible;
 }
 
 .neural-stage {
@@ -4230,6 +4234,7 @@ p {
 
 .holo-stage-wrap {
   position: relative;
+  z-index: 1;
   min-height: 310px;
   width: 100%;
   display: grid;
