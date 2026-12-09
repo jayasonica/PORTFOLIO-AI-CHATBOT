@@ -121,14 +121,19 @@ export default function ContactPage() {
         message: ''
       });
 
-    } catch (error) {
-      console.error('EmailJS Error:', error);
-
-      setFormStatus({
-        type: 'error',
-        message: 'Unable to send your message. Please try again or contact me directly by email.'
+    }    catch (error) {
+      console.error("EmailJS Error Details:", {
+        status: error?.status,
+        text: error?.text,
+        message: error?.message,
       });
 
+      setFormStatus({
+        type: "error",
+        message: `Email error (${error?.status || "Unknown"}): ${
+          error?.text || error?.message || "Please check the console."
+        }`,
+      });
     } finally {
       setSending(false);
     }
