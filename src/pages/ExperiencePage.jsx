@@ -1,12 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Activity, ArrowUpRight, Briefcase, GraduationCap } from 'lucide-react';
+import { Activity, ArrowUpRight, Briefcase } from 'lucide-react';
 import experienceData from '../data/experienceData';
-import personalData from '../data/personalData';
 import InteractiveStage from '../components/InteractiveStage';
 import SplitText from '../components/motion/SplitText';
-import SpotlightCard from '../components/motion/SpotlightCard';
 import PageTransition from '../components/motion/PageTransition';
 
 export default function ExperiencePage() {
@@ -133,54 +131,6 @@ export default function ExperiencePage() {
                 </InteractiveStage>
               </motion.article>
             ))}
-
-            {/* Academic Foundation Entry on the Timeline */}
-            <motion.article
-              className="timeline-entry"
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45 }}
-            >
-              <div className="timeline-marker" aria-hidden="true">
-                <span />
-              </div>
-
-              <SpotlightCard className="timeline-panel timeline-academic-panel">
-                <div className="timeline-header">
-                  <div>
-                    <div className="timeline-meta-pills">
-                      <span className="timeline-type">
-                        <GraduationCap size={12} style={{ marginRight: 6, verticalAlign: 'middle' }} aria-hidden="true" />
-                        ACADEMIC TRACK
-                      </span>
-                    </div>
-                    <h3>
-                      {personalData.education.degree} – {personalData.education.specialization}
-                    </h3>
-                    <div className="timeline-company">
-                      <span>{personalData.education.institution}</span>
-                      <span className="timeline-domain">· {personalData.education.shortName}</span>
-                    </div>
-                  </div>
-
-                  <span className="timeline-period">
-                    CGPA {personalData.education.cgpa}
-                  </span>
-                </div>
-
-                <div className="timeline-body">
-                  <p className="timeline-description" style={{ marginBottom: 14 }}>
-                    {personalData.education.status} focused on Artificial Intelligence,
-                    Machine Learning, Data Science, and end-to-end software development.
-                  </p>
-                  <Link to="/about" className="inline-route-link">
-                    <span>Read full academic &amp; engineering profile</span>
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </Link>
-                </div>
-              </SpotlightCard>
-            </motion.article>
           </div>
         </div>
       </section>

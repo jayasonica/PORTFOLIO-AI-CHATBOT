@@ -237,6 +237,10 @@
     width: 100%;
   }
 
+  .home-highlights-section .section-header-split .btn {
+    white-space: normal;
+  }
+
   .hero-visual {
     padding: 16px 0;
   }

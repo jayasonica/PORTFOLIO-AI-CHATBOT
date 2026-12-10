@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import LivingBackground from './components/LivingBackground';
@@ -27,32 +27,21 @@ function ScrollToTopOnRoute() {
 
 export default function App() {
   const location = useLocation();
-  const [theme, setTheme] = useState(
-    () => localStorage.getItem('portfolio-theme') || 'dark'
-  );
-
-  const toggleTheme = () => {
-    setTheme((currentTheme) => {
-      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('portfolio-theme', newTheme);
-      return newTheme;
-    });
-  };
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="app-shell" data-theme={theme}>
+      <div className="app-shell" data-theme="dark">
         <ScrollToTopOnRoute />
         <ScrollProgress />
-        <LivingBackground theme={theme} />
+        <LivingBackground />
 
-        <Navbar theme={theme} onToggleTheme={toggleTheme} />
+        <Navbar />
 
         <main className="main-content">
           <Suspense fallback={null}>
             <AnimatePresence mode="wait">
               <Routes location={location} key={location.pathname}>
-                <Route path="/" element={<HomePage theme={theme} />} />
+                <Route path="/" element={<HomePage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/skills" element={<SkillsPage />} />
                 <Route path="/projects" element={<ProjectsPage />} />

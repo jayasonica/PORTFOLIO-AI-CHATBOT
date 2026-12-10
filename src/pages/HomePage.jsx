@@ -62,7 +62,7 @@ const technicalHighlights = [
   }
 ];
 
-export default function HomePage({ theme = 'dark' }) {
+export default function HomePage() {
   const [featuredIdx, setFeaturedIdx] = useState(0);
   const [isMobile, setIsMobile] = useState(
     () => typeof window !== 'undefined' && window.innerWidth < 768
@@ -74,7 +74,6 @@ export default function HomePage({ theme = 'dark' }) {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  const isLight = theme === 'light';
   const featuredProject = projectsData[featuredIdx];
   const latestExp = experienceData[0];
 
@@ -89,9 +88,9 @@ export default function HomePage({ theme = 'dark' }) {
             characters=" .:-=+xX0S8#@"
             cellSize={isMobile ? 22 : 18}
             density={isMobile ? 0.62 : 0.72}
-            glyphOpacity={isLight ? 0.48 : 0.78}
-            gradientOpacity={isLight ? 0.36 : 0.65}
-            glow={isLight ? 0.08 : 0.18}
+            glyphOpacity={0.78}
+            gradientOpacity={0.65}
+            glow={0.18}
             depthOfField={0.12}
             flicker={0.08}
             softness={0.65}
@@ -104,7 +103,6 @@ export default function HomePage({ theme = 'dark' }) {
             scrambleRadius={0.1}
             clickEffect="wave"
             intro
-            lightMode={isLight}
             dpr={isMobile ? 1.25 : 2}
           />
         </div>
@@ -181,7 +179,7 @@ export default function HomePage({ theme = 'dark' }) {
                 ringCount={isMobile ? 6 : 7}
                 speed={0.65}
                 lineThickness={1.7}
-                glow={isLight ? 0.85 : 1.1}
+                glow={1.1}
                 baseRadius={0.30}
                 radiusStep={0.18}
                 expansion={0.22}
@@ -191,7 +189,7 @@ export default function HomePage({ theme = 'dark' }) {
                 tilt={12}
                 dispersion={0}
                 grain={0.025}
-                opacity={isLight ? 0.72 : 0.85}
+                opacity={0.85}
                 followMouse={!isMobile}
                 mouseInfluence={0.12}
                 hoverScale={1.08}
@@ -199,7 +197,6 @@ export default function HomePage({ theme = 'dark' }) {
                 parallax={0.035}
                 clickBurst={true}
                 intro={true}
-                theme={isLight ? 'light' : 'dark'}
                 maxDevicePixelRatio={isMobile ? 1 : 1.5}
               />
             </div>
@@ -211,7 +208,6 @@ export default function HomePage({ theme = 'dark' }) {
                 }
               >
                 <HolographicNeuralScene
-                  theme={theme}
                   activeMode={1}
                 />
               </Suspense>
@@ -351,7 +347,7 @@ export default function HomePage({ theme = 'dark' }) {
       </section>
 
       {/* 4. TECHNICAL HIGHLIGHTS */}
-      <section className="section skills-section">
+      <section className="section skills-section home-highlights-section">
         <div className="section-atmosphere skills-atmosphere" aria-hidden="true" />
         <div className="section-container">
           <div className="section-header-split">

@@ -16,7 +16,7 @@ function supportsWebGL() {
   }
 }
 
-export default function FloatingSphere({ theme = 'dark' }) {
+export default function FloatingSphere() {
   const mountRef = useRef(null);
   const [webglAvailable] = useState(supportsWebGL);
 
@@ -36,13 +36,12 @@ export default function FloatingSphere({ theme = 'dark' }) {
       return undefined;
     }
 
-    const isLight = theme === 'light';
     const isMobile = window.innerWidth < 640;
     const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
     renderer.setPixelRatio(dpr);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = isLight ? 1.1 : 1.25;
+    renderer.toneMappingExposure = 1.25;
 
     const width = container.clientWidth || 260;
     const height = container.clientHeight || 260;
@@ -54,7 +53,7 @@ export default function FloatingSphere({ theme = 'dark' }) {
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
     camera.position.set(0, 0, 4.6);
 
-    const ambient = new THREE.AmbientLight(0xffffff, isLight ? 0.95 : 0.6);
+    const ambient = new THREE.AmbientLight(0xffffff, 0.6);
     scene.add(ambient);
 
     const burgundyLight = new THREE.PointLight(0xa52a4a, 18, 12);
@@ -73,11 +72,11 @@ export default function FloatingSphere({ theme = 'dark' }) {
     // Core translucent Burgundy communication orb
     const orbGeo = new THREE.SphereGeometry(0.95, 32, 32);
     const orbMat = new THREE.MeshPhysicalMaterial({
-      color: isLight ? 0x800020 : 0x171b25,
-      emissive: isLight ? 0x5c0017 : 0x800020,
-      emissiveIntensity: isLight ? 0.25 : 0.45,
+      color: 0x171b25,
+      emissive: 0x800020,
+      emissiveIntensity: 0.45,
       transparent: true,
-      opacity: isLight ? 0.34 : 0.48,
+      opacity: 0.48,
       roughness: 0.1,
       metalness: 0.1,
       clearcoat: 1,
@@ -90,10 +89,10 @@ export default function FloatingSphere({ theme = 'dark' }) {
     // Outer holographic wireframe icosahedron
     const cageGeo = new THREE.IcosahedronGeometry(1.12, 1);
     const cageMat = new THREE.MeshBasicMaterial({
-      color: isLight ? 0x800020 : 0xa52a4a,
+      color: 0xa52a4a,
       wireframe: true,
       transparent: true,
-      opacity: isLight ? 0.24 : 0.28
+      opacity: 0.28
     });
     const cageMesh = new THREE.Mesh(cageGeo, cageMat);
     rootGroup.add(cageMesh);
@@ -102,9 +101,9 @@ export default function FloatingSphere({ theme = 'dark' }) {
     // Two tilted communication signal rings
     const ringGeoA = new THREE.TorusGeometry(1.42, 0.012, 10, 72);
     const ringMatA = new THREE.MeshBasicMaterial({
-      color: isLight ? 0x800020 : 0xa52a4a,
+      color: 0xa52a4a,
       transparent: true,
-      opacity: isLight ? 0.55 : 0.65
+      opacity: 0.65
     });
     const ringA = new THREE.Mesh(ringGeoA, ringMatA);
     ringA.rotation.x = Math.PI * 0.36;
@@ -114,9 +113,9 @@ export default function FloatingSphere({ theme = 'dark' }) {
 
     const ringGeoB = new THREE.TorusGeometry(1.56, 0.009, 10, 72);
     const ringMatB = new THREE.MeshBasicMaterial({
-      color: isLight ? 0x5c0017 : 0xa52a4a,
+      color: 0xa52a4a,
       transparent: true,
-      opacity: isLight ? 0.42 : 0.48
+      opacity: 0.48
     });
     const ringB = new THREE.Mesh(ringGeoB, ringMatB);
     ringB.rotation.x = -Math.PI * 0.34;
@@ -128,7 +127,7 @@ export default function FloatingSphere({ theme = 'dark' }) {
     const nodeCount = isMobile ? 8 : 14;
     const nodeGeo = new THREE.SphereGeometry(0.052, 12, 12);
     const nodeMat = new THREE.MeshBasicMaterial({
-      color: isLight ? 0x800020 : 0xa52a4a
+      color: 0xa52a4a
     });
     disposables.push(nodeGeo, nodeMat);
 
@@ -156,9 +155,9 @@ export default function FloatingSphere({ theme = 'dark' }) {
       new THREE.Float32BufferAttribute(spokePositions, 3)
     );
     const spokeMat = new THREE.LineBasicMaterial({
-      color: isLight ? 0x5c0017 : 0xa52a4a,
+      color: 0xa52a4a,
       transparent: true,
-      opacity: isLight ? 0.35 : 0.42
+      opacity: 0.42
     });
     const spokeLines = new THREE.LineSegments(spokeGeo, spokeMat);
     rootGroup.add(spokeLines);
@@ -284,7 +283,7 @@ export default function FloatingSphere({ theme = 'dark' }) {
         container.removeChild(renderer.domElement);
       }
     };
-  }, [theme, webglAvailable]);
+  }, [webglAvailable]);
 
   if (!webglAvailable) {
     return (

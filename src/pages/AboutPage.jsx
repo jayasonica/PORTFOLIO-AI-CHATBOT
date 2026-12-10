@@ -56,7 +56,7 @@ const lifecycleSteps = [
   },
   {
     code: '03',
-    label: 'Implementation',
+    label: 'Execution',
     detail: 'Building end-to-end applications across Python, ML/LLM backends, and UI.'
   },
   {
@@ -155,12 +155,21 @@ export default function AboutPage() {
               transition={{ duration: 0.45 }}
             >
               <span className="about-kicker">Who I Am</span>
-              <p>{personalData.summary}</p>
               <p>
-                I actively explore emerging technologies and work across the
-                development lifecycle — from understanding a problem and
-                designing an architecture to implementing, testing, and
-                improving an application.
+                AI &amp; Data Science Engineer specializing in Artificial
+                Intelligence, Machine Learning, Natural Language Processing and
+                Generative AI. Experienced in exploring and applying technologies
+                such as Transformer Architectures, Large Language Models (LLMs),
+                Retrieval-Augmented Generation (RAG), Vector Databases, Computer
+                Vision, Business Intelligence, and Intelligent Automation.
+              </p>
+              <p>
+                Focused on developing practical, scalable, and intelligent
+                software solutions by translating theoretical concepts into
+                real-world applications. Involved throughout the software
+                development lifecycle, from problem analysis and system
+                architecture design to implementation, testing, and continuous
+                improvement.
               </p>
 
               <blockquote className="about-philosophy">

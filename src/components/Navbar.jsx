@@ -10,7 +10,6 @@ import {
   User
 } from 'lucide-react';
 import BrandLogo from './BrandLogo';
-import ThemeToggle from './ThemeToggle';
 import { NavBar as TubelightNavBar } from './ui/tubelight-navbar';
 
 const navItems = [
@@ -22,7 +21,7 @@ const navItems = [
   { name: 'Contact', url: '/contact', icon: Mail }
 ];
 
-export default function Navbar({ theme, onToggleTheme }) {
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -47,8 +46,6 @@ export default function Navbar({ theme, onToggleTheme }) {
         <TubelightNavBar items={navItems} />
 
         <div className="nav-actions">
-          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
-
           <Link className="nav-contact" to="/contact">
             Let&apos;s talk
             <ArrowUpRight size={15} aria-hidden="true" />
