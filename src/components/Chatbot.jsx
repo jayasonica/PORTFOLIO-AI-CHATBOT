@@ -1,6 +1,9 @@
+
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Send, Sparkles, X } from 'lucide-react';
+import { CHAT_POST } from '../api/api.routes';
+import { API_BASE_URL } from '../api/api.config';
 import '../styles/chatbot.css';
 
 const suggestions = [
@@ -14,12 +17,15 @@ export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState('');
   const [messages, setMessages] = useState([]);
+  const [sessionId, setSessionId] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+
   const messagesEndRef = useRef(null);
 
-  const sendMessage = (text = message) => {
+  const sendMessage = async (text = message) => {
     const trimmedMessage = text.trim();
 
-    if (!trimmedMessage) return;
+    if (!trimmedMessage || isLoading) return;
 
     setMessages((previous) => [
       ...previous,
@@ -31,20 +37,71 @@ export default function Chatbot() {
     ]);
 
     setMessage('');
+    setIsLoading(true);
+
+    try {
+      const response = await fetch(`${API_BASE_URL}${CHAT_POST}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          message: trimmedMessage,
+          session_id: sessionId
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          typeof data.detail === 'string'
+            ? data.detail
+            : 'Unable to get a response from the server.'
+        );
+      }
+
+      if (data.session_id) {
+        setSessionId(data.session_id);
+      }
+
+      setMessages((previous) => [
+        ...previous,
+        {
+          id: Date.now() + 1,
+          text: data.answer || 'Sorry, I could not generate an answer.',
+          sender: 'assistant'
+        }
+      ]);
+    } catch (error) {
+      setMessages((previous) => [
+        ...previous,
+        {
+          id: Date.now() + 1,
+          text: error.message || 'Something went wrong. Please try again.',
+          sender: 'assistant'
+        }
+      ]);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   useEffect(() => {
     if (messagesEndRef.current) {
       messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [messages]);
+  }, [messages, isLoading]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
+
     const onKeyDown = (event) => {
       if (event.key === 'Escape') setIsOpen(false);
     };
+
     window.addEventListener('keydown', onKeyDown);
+
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen]);
 
@@ -105,6 +162,7 @@ export default function Chatbot() {
                         type="button"
                         key={suggestion}
                         onClick={() => sendMessage(suggestion)}
+                        disabled={isLoading}
                       >
                         {suggestion}
                         <span aria-hidden="true">
@@ -126,6 +184,13 @@ export default function Chatbot() {
                       {item.text}
                     </div>
                   ))}
+
+                  {isLoading && (
+                    <div className="chat-message assistant">
+                      Thinking...
+                    </div>
+                  )}
+
                   <div ref={messagesEndRef} />
                 </div>
               )}
@@ -145,11 +210,12 @@ export default function Chatbot() {
                   onChange={(event) => setMessage(event.target.value)}
                   placeholder="Ask me anything..."
                   aria-label="Message Portfolio AI Assistant"
+                  disabled={isLoading}
                 />
 
                 <button
                   type="submit"
-                  disabled={!message.trim()}
+                  disabled={!message.trim() || isLoading}
                   aria-label="Send message"
                 >
                   <Send size={16} />
