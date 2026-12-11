@@ -40,7 +40,7 @@ export default function Chatbot() {
     setIsLoading(true);
 
     try {
-      const response = await fetch(`${API_URL}/api/v1/chat`, {
+      const response = await fetch(`${API_BASE_URL}/api/v1/chat`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
