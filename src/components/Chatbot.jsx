@@ -41,7 +41,7 @@ export default function Chatbot() {
 
     try {
       const response = await fetch(
-        `${API_URL.replace(/\/+$/, '')}/api/v1/chat`,
+        `${API_BASE_URL.replace(/\/+$/, '')}/api/v1/chat`,
         {
           method: 'POST',
           headers: {
