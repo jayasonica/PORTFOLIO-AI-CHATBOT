@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Send, Sparkles, X } from 'lucide-react';
@@ -48,7 +47,8 @@ export default function Chatbot() {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            message: message
+            message: trimmedMessage,
+            ...(sessionId ? { session_id: sessionId } : {})
           })
         }
       );
@@ -56,10 +56,12 @@ export default function Chatbot() {
       const data = await response.json();
 
       if (!response.ok) {
+        const errorDetail = Array.isArray(data.detail)
+          ? data.detail.map((item) => item.msg).join(', ')
+          : data.detail;
+
         throw new Error(
-          typeof data.detail === 'string'
-            ? data.detail
-            : 'Unable to get a response from the server.'
+          errorDetail || 'Unable to get a response from the server.'
         );
       }
 

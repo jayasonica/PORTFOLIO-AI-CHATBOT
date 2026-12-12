@@ -869,7 +869,7 @@ export const GridScan = ({
       const request = window.DeviceOrientationEvent?.requestPermission;
       if (!s.enableGyro || tilt.asked || typeof request !== 'function') return;
       tilt.asked = true;
-      request.call(window.DeviceOrientationEvent).catch(() => {});
+      request.call(window.DeviceOrientationEvent).catch(() => { });
     };
 
     const onVisibility = () => {
